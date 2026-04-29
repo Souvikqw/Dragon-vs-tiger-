@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DT Hard Predictor</title>
+    <style>
+        body { background: #111; color: white; font-family: sans-serif; text-align: center; margin: 0; padding: 10px; }
+        .card { background: #222; padding: 20px; border-radius: 20px; margin-top: 10px; border: 2px solid #444; }
+        #res-box { padding: 30px; border-radius: 15px; margin: 20px 0; transition: 0.3s; background: #333; }
+        h1 { font-size: 45px; margin: 0; }
+        .btn-row { display: flex; gap: 10px; justify-content: center; }
+        button { flex: 1; padding: 25px; border-radius: 15px; border: none; font-weight: bold; font-size: 18px; color: white; cursor: pointer; }
+        .btn-d { background: #ff4444; }
+        .btn-t { background: #4444ff; }
+        .btn-r { background: #555; width: 100%; margin-top: 20px; padding: 15px; }
+        #history { color: #888; font-family: monospace; margin-top: 15px; overflow-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3>🐉 DRAGON vs TIGER 🐅</h3>
+        <div id="res-box">
+            <h1 id="prediction">WAIT</h1>
+            <p id="note">Enter 5 rounds to start</p>
+        </div>
+        <div class="btn-row">
+            <button class="btn-d" onclick="add('D')">DRAGON</button>
+            <button class="btn-t" onclick="add('T')">TIGER</button>
+        </div>
+        <button class="btn-r" onclick="reset()">RESET SESSION</button>
+        <p id="history">History: None</p>
+    </div>
+
+    <script>
+        let seq = "";
+        // Exact logic from your uploaded photo
+        const chart = {
+            "DDDDD":"T","DDDDT":"T","DDDTD":"D","DDDTT":"T","DDTDD":"D","DDTDT":"T","DDTTD":"D","DDTTT":"T","DTDTD":"T","DTDTT":"T","DTTDD":"D","DTTTT":"D","TTTTT":"D","TTTTD":"D","TTTDT":"T","TTTDD":"D","TTDTT":"T","TTDTD":"D","TTDDT":"T","TTDDD":"D","TDTDT":"D","TDTDD":"D","TDDTT":"T","TDDDD":"T","TDDDT":"T"
+        };
+
+        function add(v) {
+            seq += v;
+            update();
+        }
+
+        function reset() {
+            seq = "";
+            update();
+        }
+
+        function update() {
+            const p = document.getElementById("prediction");
+            const n = document.getElementById("note");
+            const b = document.getElementById("res-box");
+            const h = document.getElementById("history");
+            
+            h.innerText = "History: " + (seq.length > 15 ? "..." + seq.slice(-15) : seq);
+
+            if (seq.length < 5) {
+                p.innerText = "WAIT";
+                n.innerText = "Need " + (5 - seq.length) + " more rounds";
+                b.style.background = "#333";
+                return;
+            }
+
+            const last5 = seq.slice(-5);
+            if (chart[last5]) {
+                const result = chart[last5];
+                p.innerText = result === "D" ? "DRAGON" : "TIGER";
+                n.innerText = "HARD MATCH FOUND ✅";
+                b.style.background = "#006400"; // Solid Green
+            } else {
+                p.innerText = "SKIP";
+                n.innerText = "PATTERN UNCLEAR 🛑";
+                b.style.background = "#8b0000"; // Solid Red
+            }
+        }
+    </script>
+</body>
+</html>
